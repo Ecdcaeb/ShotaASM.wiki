@@ -1,0 +1,1 @@
+Put script text file to `/shotaasm` directory.
