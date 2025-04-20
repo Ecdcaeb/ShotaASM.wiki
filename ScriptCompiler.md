@@ -44,3 +44,30 @@ If absence, the script would be compiled and run immediately.
 Or else, the script would be compiled and run later.
 
 It should be the type of the stage event. You could check it here. [LoaderState](https://github.com/CleanroomMC/Cleanroom/blob/main/src/main/java/net/minecraftforge/fml/common/LoaderState.java)
+
+## [GroovyShotaCompiler](https://github.com/Ecdcaeb/ShotaASM/blob/main/src/main/java/mods/Hileb/shotaasm/impl/groovy/GroovyShotaCompiler.java)
+example:
+```groovy
+#compiler groovyShota
+#import org.apache.logging.log4j.LogManager
+#import org.apache.logging.log4j.Logger
+
+System.out.print("Shota Strat his own tests!!! ^o^")
+final Logger LOGGER = LogManager.getLogger("Groovy Cute shota")
+LOGGER.info("Now, i have my own logger!!")
+
+TransformerRegistry.registerASMExplicitTransformer(
+ -99,
+ { ClassNode cn ->
+ cn.methods.each { MethodNode mn ->
+ mn.instructions.iterator().each {
+ if (it instanceof org.objectweb.asm.tree.LdcInsnNode && it.cst instanceof String && it.cst.startsWith("Cleanroom Loader")) {
+ it.cst = it.cst + " & Cute Shota"
+ LOGGER.info("change the title to {}", it.cst)
+ }
+ }
+ }
+ },
+ "net.minecraft.client.Minecraft"
+)
+```
