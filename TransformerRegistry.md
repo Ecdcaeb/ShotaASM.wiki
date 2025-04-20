@@ -6,11 +6,11 @@ Recommend use lambda to avoid the using of type name.
 
 ### Methods
 
-    public static void registerExplicitTransformer(final int priorty, final IExplicitTransformer transformer, String... targets) 
+    public static void registerExplicitTransformer(int priorty, IExplicitTransformer transformer, String... targets) 
 
-    public static void registerASMExplicitTransformer(final int priorty, final Consumer<ClassNode> transformer, String... targets) 
+    public static void registerASMExplicitTransformer(int priorty, Consumer<ClassNode> transformer, String... targets) 
 
-    public static void registerASMExplicitTransformer(final Consumer<ClassNode> transformer, String... targets)
+    public static void registerASMExplicitTransformer(Consumer<ClassNode> transformer, String... targets)
 
     public static void registerExplicitTransformer(IExplicitTransformer transformer, String... targets)
 
