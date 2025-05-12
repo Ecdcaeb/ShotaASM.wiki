@@ -58,15 +58,15 @@ LOGGER.info("Now, i have my own logger!!")
 
 TransformerRegistry.registerASMExplicitTransformer(
  -99,
- { ClassNode cn ->
- cn.methods.each { MethodNode mn ->
- mn.instructions.iterator().each {
- if (it instanceof org.objectweb.asm.tree.LdcInsnNode && it.cst instanceof String && it.cst.startsWith("Cleanroom Loader")) {
- it.cst = it.cst + " & Cute Shota"
- LOGGER.info("change the title to {}", it.cst)
- }
- }
- }
+     { ClassNode cn ->
+         cn.methods.each { MethodNode mn ->
+         mn.instructions.iterator().each {
+         if (it instanceof org.objectweb.asm.tree.LdcInsnNode && it.cst instanceof String && it.cst.startsWith("Cleanroom")) {
+                   it.cst = it.cst + " & Cute Shota"
+                   LOGGER.info("change the title to {}", it.cst)
+             }
+         }
+     }
  },
  "net.minecraft.client.Minecraft"
 )
