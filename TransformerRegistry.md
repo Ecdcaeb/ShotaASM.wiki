@@ -4,6 +4,8 @@ To prevent breakage from API changes, and to provide a pure Lambda experience, i
 
 Recommend use lambda to avoid the using of type name.
 
+IExplicitTransformer is just a `Function<byte[], byte[]>`. It may be replaced with other function. So here we just use lambda for it.
+
 ### Methods
 
     public static void registerExplicitTransformer(int priorty, IExplicitTransformer transformer, String... targets) 
